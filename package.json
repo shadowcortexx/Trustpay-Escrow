@@ -1,0 +1,20 @@
+{
+  "name": "trustpay-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-chain development and tests for the TrustPay escrow prototype.",
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "test": "node --test tests/*.test.js",
+    "node": "ganache --server.host 127.0.0.1 --server.port 8545 --chain.chainId 31337 --wallet.totalAccounts 10 --logging.quiet",
+    "app": "node scripts/serve.js"
+  },
+  "dependencies": {
+    "ethers": "^6.15.0"
+  },
+  "devDependencies": {
+    "ganache": "^7.9.2",
+    "solc": "0.8.28"
+  }
+}

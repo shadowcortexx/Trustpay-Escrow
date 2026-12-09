@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111827" />
+    <title>TrustPay · Milestone Escrow</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="TrustPay home"><span class="brand-mark">T</span><span>TrustPay</span></a>
+      <div class="network-pill"><span class="pulse"></span><span id="network-status">Connecting to local chain…</span></div>
+      <div class="account-control"><label for="actor">Demo account</label><select id="actor" disabled></select></div>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">LOCAL ESCROW PROTOTYPE</p>
+          <h1>Work with trust.<br /><span>Pay by milestone.</span></h1>
+          <p class="intro-copy">Client-funded escrow, clear delivery steps, and payments released when work is approved.</p>
+        </div>
+        <div class="test-badge"><span>TEST NETWORK</span><strong>Test ETH only</strong><small>No real funds are used</small></div>
+      </section>
+
+      <section class="stats" aria-label="TrustPay totals">
+        <article class="stat-card"><span>Open jobs</span><strong id="stat-jobs">—</strong></article>
+        <article class="stat-card"><span>Escrow held</span><strong><span id="stat-escrow">—</span> <small>ETH</small></strong></article>
+        <article class="stat-card"><span>Milestones</span><strong id="stat-milestones">—</strong></article>
+      </section>
+
+      <section class="setup-card" id="setup-card">
+        <div class="section-heading"><div><p class="eyebrow">CONNECT CONTRACT</p><h2>Use your deployed TrustPay contract</h2></div></div>
+        <p>Deploy <code>contracts/TrustPay.sol</code> from the official Remix web IDE to the local RPC, then paste its address here.</p>
+        <form id="contract-form" class="address-form">
+          <input id="contract-address" spellcheck="false" autocomplete="off" placeholder="0x… contract address" aria-label="Deployed contract address" />
+          <button class="button button-primary" type="submit">Connect contract</button>
+        </form>
+      </section>
+
+      <div id="application" hidden>
+        <section class="workspace-grid">
+          <article class="panel create-panel">
+            <div class="section-heading"><div><p class="eyebrow">NEW AGREEMENT</p><h2>Create a job</h2></div><span class="step-number">01</span></div>
+            <p class="muted">The client deposits the full milestone total when creating the escrow.</p>
+            <form id="create-form">
+              <label class="field-label" for="job-title">Job title</label>
+              <input id="job-title" required maxlength="100" placeholder="Landing page design" />
+              <div class="role-fields">
+                <div><label class="field-label" for="freelancer">Freelancer</label><select id="freelancer" required></select></div>
+                <div><label class="field-label" for="arbitrator">Arbitrator</label><select id="arbitrator" required></select></div>
+              </div>
+              <div class="milestone-head"><div><label class="field-label">Milestones</label><span class="hint">Amounts in ETH</span></div><button class="text-button" id="add-milestone" type="button">+ Add milestone</button></div>
+              <div id="milestone-inputs" class="milestone-inputs"></div>
+              <div class="deposit-preview"><span>Required deposit</span><strong id="deposit-total">0 ETH</strong></div>
+              <button class="button button-primary full-width" type="submit">Create &amp; fund escrow</button>
+              <p class="form-note">The total is calculated and sent with the transaction automatically.</p>
+            </form>
+          </article>
+
+          <article class="panel jobs-panel">
+            <div class="section-heading"><div><p class="eyebrow">LIVE AGREEMENTS</p><h2>Your jobs</h2></div><span class="step-number">02</span></div>
+            <p class="muted">Actions appear based on the selected local demo account’s role.</p>
+            <div id="jobs" class="jobs-list"><div class="empty-state">Loading jobs…</div></div>
+          </article>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="section-heading"><div><p class="eyebrow">ON-CHAIN RECORD</p><h2>Transaction history</h2></div><span class="step-number">03</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Event</th><th>Job</th><th>Details</th><th>Block</th><th>Transaction</th></tr></thead><tbody id="history"><tr><td colspan="5" class="empty-state">Loading events…</td></tr></tbody></table></div>
+        </section>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <footer><span>TrustPay · Student prototype</span><span>Local test chain only · Never use real assets</span></footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
